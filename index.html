@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111d" />
+  <title>NEON RUSH — Street Combat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-root" aria-label="Arena balapan 3D"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Rush"><span class="brand-mark">N</span><span>NEON<span class="brand-dim">RUSH</span></span></a>
+      <div class="race-label"><span class="live-dot"></span> STREET CIRCUIT <span class="race-sep">/</span> NIGHT RUN</div>
+      <button class="sound-btn" id="sound-btn" aria-label="Toggle suara"><span class="sound-icon">♫</span><span class="sound-word">SOUND ON</span></button>
+    </header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="hud-left">
+        <div class="stat-card speed-card"><div class="stat-label">KECEPATAN <span>KM/H</span></div><div class="speed-value"><span id="speed">000</span><small>KM/H</small></div><div class="speed-bar"><i id="speed-fill"></i></div></div>
+        <div class="stat-card lap-card"><div class="stat-label">JARAK</div><div class="distance-value"><span id="distance">0</span><small> M</small></div><div class="mini-progress"><i id="distance-fill"></i></div><div class="rank-row"><span>POSISI</span><strong id="position">04<span>/ 04</span></strong></div></div>
+      </div>
+      <div class="hud-right">
+        <div class="weapon-card"><div class="weapon-top"><span class="weapon-icon" id="weapon-icon">◇</span><div><div class="stat-label">SENJATA</div><strong id="weapon-name">PULSE BLAST</strong></div><span class="ammo" id="ammo">∞</span></div><div class="weapon-hint" id="weapon-hint">SPACE / TAP UNTUK MENEMBAK</div></div>
+        <div class="health-card"><div class="health-head"><span>ARMOR</span><strong id="armor-text">100%</strong></div><div class="health-track"><i id="armor-fill"></i></div><div class="boost-head"><span>BOOST</span><span class="boost-key">SHIFT</span></div><div class="boost-track"><i id="boost-fill"></i></div></div>
+      </div>
+    </section>
+    <div class="center-message" id="center-message"></div>
+    <div class="pickup-toast" id="pickup-toast"><span>✦</span><b>POWER UP!</b><small>ROCKET READY</small></div>
+    <div class="crosshair" id="crosshair"><span></span></div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="steer-controls"><button data-action="left" aria-label="Belok kiri">‹</button><button data-action="right" aria-label="Belok kanan">›</button></div>
+      <div class="action-controls"><button class="fire-control" data-action="fire" aria-label="Tembak"><span>⚡</span></button><button class="boost-control" data-action="boost" aria-label="Boost"><span>BOOST</span></button></div>
+    </div>
+    <footer class="bottom-hint" id="bottom-hint"><span class="keycap">A</span><span class="keycap">D</span> UNTUK BELOK <i></i> <span class="keycap">SPACE</span> TEMBAK <i></i> <span class="keycap">SHIFT</span> BOOST</footer>
+    <div class="overlay" id="overlay">
+      <div class="overlay-noise"></div>
+      <div class="menu-content">
+        <div class="eyebrow"><span></span> ARCADE COMBAT RACING <span></span></div>
+        <h1>OWN THE<br><em>NIGHT.</em></h1>
+        <p class="intro">Balapan liar dimulai sekarang.<br>Ambil power up, hancurkan rival, jadi yang terdepan.</p>
+        <button id="start-btn" class="start-btn"><span>MULAI BALAPAN</span><b>↗</b></button>
+        <div class="menu-features"><span><b>01</b> PICK UP SENJATA</span><span><b>02</b> KALAHKAN RIVAL</span><span><b>03</b> JADI JUARA</span></div>
+        <div class="controls-note">A / D atau ← → untuk menyetir <span>•</span> SPACE menembak <span>•</span> SHIFT boost</div>
+      </div>
+      <div class="menu-car-caption"><span>01 — NIGHTSTALKER</span><span>V8 / 920 HP</span></div>
+    </div>
+    <div class="result-overlay hidden" id="result-overlay"><div class="result-panel"><div class="eyebrow"><span></span> RACE COMPLETE <span></span></div><h2 id="result-title">RUN OVER.</h2><p id="result-copy">Jalanan masih menunggumu.</p><div class="result-stats"><div><small>JARAK</small><b id="result-distance">0 M</b></div><div><small>RIVAL DIHANCURKAN</small><b id="result-kos">0</b></div></div><button id="retry-btn" class="start-btn"><span>BALAP LAGI</span><b>↻</b></button></div></div>
+    <div id="loading" class="loading"><span class="loader"></span><b>MENYIAPKAN SIRKUIT</b></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
