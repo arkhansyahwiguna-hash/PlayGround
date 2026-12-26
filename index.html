@@ -1,57 +1,74 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#07111d" />
-  <title>NEON RUSH — Street Combat</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <title>NEON RUSH — Race Riot</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23080b12%22/><path d=%22M16 48V16h8l16 21V16h8v32h-8L24 27v21z%22 fill=%22%2328e7f2%22/></svg>"> 
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="game-shell">
-    <div id="game-root" aria-label="Arena balapan 3D"></div>
-    <div class="vignette"></div>
+  <main class="game-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Neon Rush"><span class="brand-mark">N</span><span>NEON<span class="brand-dim">RUSH</span></span></a>
-      <div class="race-label"><span class="live-dot"></span> STREET CIRCUIT <span class="race-sep">/</span> NIGHT RUN</div>
-      <button class="sound-btn" id="sound-btn" aria-label="Toggle suara"><span class="sound-icon">♫</span><span class="sound-word">SOUND ON</span></button>
+      <a class="brand" href="#" aria-label="Neon Rush home"><span class="brand-mark">N</span><span>NEON<span class="brand-dim">RUSH</span><small>RACE RIOT / 2094</small></span></a>
+      <div class="event-tag"><span class="live-dot"></span> CIRCUIT 07 <i>•</i> NIGHT CITY</div>
+      <button class="sound-btn" id="soundBtn" aria-label="Toggle sound"><span class="sound-icon">♫</span><span id="soundLabel">AUDIO ON</span></button>
     </header>
-    <section class="hud" id="hud" aria-live="polite">
-      <div class="hud-left">
-        <div class="stat-card speed-card"><div class="stat-label">KECEPATAN <span>KM/H</span></div><div class="speed-value"><span id="speed">000</span><small>KM/H</small></div><div class="speed-bar"><i id="speed-fill"></i></div></div>
-        <div class="stat-card lap-card"><div class="stat-label">JARAK</div><div class="distance-value"><span id="distance">0</span><small> M</small></div><div class="mini-progress"><i id="distance-fill"></i></div><div class="rank-row"><span>POSISI</span><strong id="position">04<span>/ 04</span></strong></div></div>
+
+    <section class="race-layout" aria-label="Neon Rush racing game">
+      <aside class="side-panel left-panel">
+        <div class="panel-label">RACE DATA <span>01 / 03</span></div>
+        <div class="position-card"><span class="position-number" id="position">04</span><span class="position-suffix">TH</span><span class="position-caption">POSISI</span><div class="position-change" id="positionChange">FIELD OF 4</div></div>
+        <div class="stat-row"><div><span class="stat-name">LAP</span><span class="stat-value"><b id="lap">01</b><small> / 03</small></span></div><div class="lap-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17"/><circle class="ring-progress" id="lapRing" cx="22" cy="22" r="17"/></svg><span id="lapPercent">0%</span></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div><span class="track-marker m1"></span><span class="track-marker m2"></span><span class="track-marker m3"></span></div>
+        <div class="distance-row"><span>START</span><span id="distance">0.0 KM</span><span>FINISH</span></div>
+        <div class="panel-divider"></div>
+        <div class="panel-label">RACE CONDITIONS</div>
+        <div class="condition"><span class="condition-icon weather-icon">◉</span><span><b>NIGHT RACE</b><small>VISIBILITY 82%</small></span><span class="condition-good">●</span></div>
+        <div class="condition"><span class="condition-icon">⌁</span><span><b>TRACK GRIP</b><small>DRY / OPTIMAL</small></span><span class="condition-good">●</span></div>
+        <div class="left-tip"><span class="tip-star">✦</span><span>Ambil <b>power-up</b> di lintasan untuk menjatuhkan rival!</span></div>
+      </aside>
+
+      <div class="viewport" id="viewport">
+        <canvas id="gameCanvas" aria-label="Lintasan balap 3D"></canvas>
+        <div class="viewport-vignette"></div>
+        <div class="scene-topline"><span><i class="tiny-live"></i> LIVE FEED</span><span id="raceClock">00:00.00</span></div>
+        <div class="speed-widget"><div class="speed-label">SPEED <span>KM/H</span></div><div class="speed-number" id="speed">000</div><div class="speed-bar"><i id="speedBar"></i></div></div>
+        <div class="gear-widget"><span>GEAR</span><b id="gear">N</b></div>
+        <div class="radar-widget"><div class="radar-title">PROXIMITY <span>●</span></div><div class="radar-line"><i class="radar-blip blip-1"></i><i class="radar-blip blip-2"></i><i class="radar-player"></i><i class="radar-blip blip-3"></i></div><div class="radar-legend"><span>RIVAL</span><span>YOU</span></div></div>
+        <div class="center-callout" id="centerCallout"></div>
+        <div class="powerup-toast" id="powerupToast"><span class="toast-icon">✦</span><span><b>POWER-UP DIDAPATKAN</b><small>TEKAN SPACE / ⚡ UNTUK MENEMBAK</small></span></div>
+        <div class="damage-flash" id="damageFlash"></div>
+        <div class="control-hint" id="controlHint"><span>←</span><span>→</span><small>STEER</small><b>SPACE</b><small>FIRE</small></div>
+        <div class="touch-controls" id="touchControls"><button id="touchLeft" aria-label="Belok kiri">◀</button><button class="touch-fire" id="touchFire" aria-label="Gunakan power-up">⚡</button><button id="touchRight" aria-label="Belok kanan">▶</button></div>
+        <div class="screen-layer" id="startScreen"><div class="start-card"><div class="eyebrow"><span class="eyebrow-line"></span> THE UNDERGROUND CIRCUIT <span class="eyebrow-line"></span></div><h1>OWN THE<br><em>NIGHT.</em></h1><p>Balapan cepat. Serang tanpa ampun.<br>Jadilah yang pertama melintasi garis finish.</p><div class="start-meta"><span><i class="meta-icon">⌁</i> 3 LAPS</span><span><i class="meta-icon">✦</i> COMBAT RACE</span><span><i class="meta-icon">◷</i> 2:30 MIN</span></div><button class="primary-btn" id="startBtn"><span>START RACE</span><b>↗</b></button><div class="start-foot">W A S D / ARROW KEYS <i>•</i> SPACE UNTUK MENEMBAK</div></div><div class="start-car-label"><span>YOUR MACHINE</span><b>VOLT <i>GT-9</i></b></div><div class="start-version">NEON RUSH <span>v1.09</span></div></div>
+        <div class="screen-layer result-screen hidden" id="resultScreen"><div class="result-card"><span class="result-kicker" id="resultKicker">RACE COMPLETE</span><h2 id="resultTitle">PODIUM<br><em>FINISH.</em></h2><p id="resultMessage">Sirkuit malam ini milikmu.</p><div class="result-stats"><div><span>POSISI</span><b id="resultPosition">01<span> / 04</span></b></div><div><span>WAKTU</span><b id="resultTime">00:00</b></div><div><span>TAKEDOWN</span><b id="resultKOs">00</b></div></div><button class="primary-btn" id="restartBtn"><span>RACE AGAIN</span><b>↻</b></button></div></div>
       </div>
-      <div class="hud-right">
-        <div class="weapon-card"><div class="weapon-top"><span class="weapon-icon" id="weapon-icon">◇</span><div><div class="stat-label">SENJATA</div><strong id="weapon-name">PULSE BLAST</strong></div><span class="ammo" id="ammo">∞</span></div><div class="weapon-hint" id="weapon-hint">SPACE / TAP UNTUK MENEMBAK</div></div>
-        <div class="health-card"><div class="health-head"><span>ARMOR</span><strong id="armor-text">100%</strong></div><div class="health-track"><i id="armor-fill"></i></div><div class="boost-head"><span>BOOST</span><span class="boost-key">SHIFT</span></div><div class="boost-track"><i id="boost-fill"></i></div></div>
-      </div>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-label">YOUR MACHINE <span>GT-09</span></div>
+        <div class="car-name">VOLT <i>GT-9</i></div>
+        <div class="car-class">ELECTRIC STREET CLASS <span>◆◆◆◆◇</span></div>
+        <div class="car-stat"><div><span>MAX SPEED</span><b>320 <small>KM/H</small></b></div><div class="mini-stat"><i style="width:82%"></i></div></div>
+        <div class="car-stat"><div><span>ACCELERATION</span><b>8.6 <small>/ 10</small></b></div><div class="mini-stat"><i style="width:86%"></i></div></div>
+        <div class="car-stat"><div><span>HANDLING</span><b>7.9 <small>/ 10</small></b></div><div class="mini-stat"><i style="width:79%"></i></div></div>
+        <div class="panel-divider"></div>
+        <div class="panel-label">WEAPON SYSTEM <span id="weaponCount">0 / 3</span></div>
+        <div class="weapon-card" id="weaponCard"><div class="weapon-symbol" id="weaponSymbol">✦</div><div><span id="weaponName">NO WEAPON</span><small id="weaponDesc">AMBIL KAPSUL DI LINTASAN</small></div><span class="weapon-key">SPACE</span></div>
+        <div class="weapon-slots"><span class="weapon-slot active" id="slot1">01</span><span class="weapon-slot" id="slot2">02</span><span class="weapon-slot" id="slot3">03</span><span class="slot-label">INVENTORY</span></div>
+        <div class="panel-divider"></div>
+        <div class="panel-label rivals-label">RIVAL RACERS <span>LIVE</span></div>
+        <div class="rival-list" id="rivalList">
+          <div class="rival-row" data-rival="0"><i class="rival-dot rival-red"></i><span class="rival-name">KIRA<span> / FALCON X</span></span><b>--</b></div>
+          <div class="rival-row" data-rival="1"><i class="rival-dot rival-purple"></i><span class="rival-name">ZERO<span> / SPECTRE</span></span><b>--</b></div>
+          <div class="rival-row" data-rival="2"><i class="rival-dot rival-yellow"></i><span class="rival-name">ROOK<span> / BULLDOG</span></span><b>--</b></div>
+        </div>
+        <div class="right-footer"><span class="footer-beat"></span> ALL SYSTEMS <b>OPERATIONAL</b></div>
+      </aside>
     </section>
-    <div class="center-message" id="center-message"></div>
-    <div class="pickup-toast" id="pickup-toast"><span>✦</span><b>POWER UP!</b><small>ROCKET READY</small></div>
-    <div class="crosshair" id="crosshair"><span></span></div>
-    <div class="mobile-controls" id="mobile-controls">
-      <div class="steer-controls"><button data-action="left" aria-label="Belok kiri">‹</button><button data-action="right" aria-label="Belok kanan">›</button></div>
-      <div class="action-controls"><button class="fire-control" data-action="fire" aria-label="Tembak"><span>⚡</span></button><button class="boost-control" data-action="boost" aria-label="Boost"><span>BOOST</span></button></div>
-    </div>
-    <footer class="bottom-hint" id="bottom-hint"><span class="keycap">A</span><span class="keycap">D</span> UNTUK BELOK <i></i> <span class="keycap">SPACE</span> TEMBAK <i></i> <span class="keycap">SHIFT</span> BOOST</footer>
-    <div class="overlay" id="overlay">
-      <div class="overlay-noise"></div>
-      <div class="menu-content">
-        <div class="eyebrow"><span></span> ARCADE COMBAT RACING <span></span></div>
-        <h1>OWN THE<br><em>NIGHT.</em></h1>
-        <p class="intro">Balapan liar dimulai sekarang.<br>Ambil power up, hancurkan rival, jadi yang terdepan.</p>
-        <button id="start-btn" class="start-btn"><span>MULAI BALAPAN</span><b>↗</b></button>
-        <div class="menu-features"><span><b>01</b> PICK UP SENJATA</span><span><b>02</b> KALAHKAN RIVAL</span><span><b>03</b> JADI JUARA</span></div>
-        <div class="controls-note">A / D atau ← → untuk menyetir <span>•</span> SPACE menembak <span>•</span> SHIFT boost</div>
-      </div>
-      <div class="menu-car-caption"><span>01 — NIGHTSTALKER</span><span>V8 / 920 HP</span></div>
-    </div>
-    <div class="result-overlay hidden" id="result-overlay"><div class="result-panel"><div class="eyebrow"><span></span> RACE COMPLETE <span></span></div><h2 id="result-title">RUN OVER.</h2><p id="result-copy">Jalanan masih menunggumu.</p><div class="result-stats"><div><small>JARAK</small><b id="result-distance">0 M</b></div><div><small>RIVAL DIHANCURKAN</small><b id="result-kos">0</b></div></div><button id="retry-btn" class="start-btn"><span>BALAP LAGI</span><b>↻</b></button></div></div>
-    <div id="loading" class="loading"><span class="loader"></span><b>MENYIAPKAN SIRKUIT</b></div>
+    <footer class="bottom-bar"><span>© 2094 NEON RUSH MOTORSPORT</span><span class="footer-center">NO RULES. NO BRAKES. <b>NO MERCY.</b></span><span class="connection"><i></i> SERVER CONNECTED</span></footer>
   </main>
-  <script type="module" src="./game.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
